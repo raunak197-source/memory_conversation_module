@@ -7,7 +7,7 @@ def store_interaction(memory, question, answer, score):
     if not question or not answer:
         return {"error": "Invalid input"}
 
-    # Prevent duplicate questions
+    
     if any(item["question"] == question for item in memory):
         return {"error": "Duplicate question"}
 
@@ -21,7 +21,7 @@ def store_interaction(memory, question, answer, score):
 
     memory.append(entry)
 
-    # Maintain memory size
+    
     if len(memory) > MAX_MEMORY:
         memory.pop(0)
 
